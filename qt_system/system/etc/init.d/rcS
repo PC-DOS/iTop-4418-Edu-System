@@ -65,12 +65,12 @@ echo "Starting networking..."
 #echo "                        "
 #sleep 1
 
-echo "*************************************"
-echo "        SOUTHEAST UNIVERSITY         "
-echo "  SCHOOL OF BIOMEDICAL ENGINEERING   "
-echo "                                     "
-echo "       https://bme.seu.edu.cn        "
-echo "*************************************"
+echo "******************************************************"
+echo "                 SOUTHEAST UNIVERSITY                 "
+echo "  SCHOOL OF BIOLOGICAL SCIENCE & MEDICAL ENGINEERING  "
+echo "                                                      "
+echo "                https://bme.seu.edu.cn                "
+echo "******************************************************"
 
 sleep 2
 
