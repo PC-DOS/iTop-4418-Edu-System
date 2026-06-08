@@ -164,6 +164,37 @@ else
 /* end add */
 ```
 
+同时修改`kernel/arch/arm/mach-s5p4418/dev-display.c`中的`setup_width_height_param()`函数，在`if (!strncasecmp("9.7", str, 3)) { ... }`中添加对uBoot`lcdtype`环境变量`640x480`值的支持：
+
+```c++
+/* Added by Picsell Dois for support of 640x480 screen */
+#if 1
+	else if(!strncasecmp("640x480", str, 7))
+	{
+#if defined (CONFIG_NXP_DISPLAY_LCD)
+#if defined(CFG_DISP_PRI_RESOL_WIDTH) && defined(CFG_DISP_PRI_RESOL_HEIGHT)
+                 __lcd_vsync.h_active_len = 640;
+                 __lcd_vsync.v_active_len = 480;
+#endif
+#endif
+
+#if defined (CONFIG_NXP_DISPLAY_LVDS)
+#if defined(CFG_DISP_PRI_RESOL_WIDTH) && defined(CFG_DISP_PRI_RESOL_HEIGHT)
+                 __lvds_vsync.h_active_len = 640;
+                 __lvds_vsync.v_active_len = 480;
+#endif
+#endif
+
+#if defined (CONFIG_NXP_DISPLAY_MIPI)
+#if defined(CFG_DISP_PRI_RESOL_WIDTH) && defined(CFG_DISP_PRI_RESOL_HEIGHT)
+                 __mipi_vsync.h_active_len = 640;
+                 __mipi_vsync.v_active_len = 480;
+#endif
+#endif
+	}
+#endif
+```
+
 ## Qt/E环境变量修改
 
 修改Qt/E根文件系统中对`QWS_DISPLAY`变量的导出，避免字体问题，将`/bin/qt4`中的`export QWS_DISPLAY=Transformed:Rot0`行改为：
